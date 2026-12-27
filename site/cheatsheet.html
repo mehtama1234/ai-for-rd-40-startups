@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>40 AI-for-Science Startups ($23.14B): Plain-English Market Guide — 1-Page Quick-Reference Cheat Sheet</title>
+<meta name="description" content="Across 40 scientific AI startups raising $23.14 billion in latest rounds, nearly eighty percent of money crowds into two model groups while physical testing labs stay wide open."/>
+<meta property="og:title" content="40 AI-for-Science Startups ($23.14B): Plain-English Market Guide — 1-Page Quick-Reference Cheat Sheet"/>
+<meta property="og:description" content="Across 40 scientific AI startups raising $23.14 billion in latest rounds, nearly eighty percent of money crowds into two model groups while physical testing labs stay wide open."/>
+<meta property="og:type" content="website"/>
+<link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
+<style>
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("s2s/fonts/fraunces-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("s2s/fonts/fraunces-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("s2s/fonts/inter-tight-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url("s2s/fonts/inter-tight-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("s2s/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url("s2s/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+}
+
+:root {
+  --cs-page: var(--s2s-page, #f4ede1);
+  --cs-paper: var(--s2s-paper, #fbf8f2);
+  --cs-sand: var(--s2s-sand, #ece4d5);
+  --cs-line: var(--s2s-line, #dccfba);
+  --cs-ink: var(--s2s-ink, #211a16);
+  --cs-muted: var(--s2s-muted, #54493f);
+  --cs-espresso: var(--s2s-espresso, #3a2e26);
+  --cs-rust: var(--s2s-rust, #9b4019);
+  --cs-crema: var(--s2s-peach, #e3b98f);
+  --cs-tint: #f5e6d3;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--cs-page);
+}
+
+body {
+  margin: 0;
+  background: var(--cs-page);
+  color: var(--cs-ink);
+  font-family: "Inter Tight", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.48;
+  overflow-x: hidden;
+}
+
+.cs-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 22px 44px;
+}
+
+/* Compact top nav bar */
+.s2s-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 0 0 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--cs-line);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+}
+
+.s2s-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.s2s-nav-links a {
+  color: var(--cs-espresso);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.s2s-nav-links a:hover,
+.s2s-nav-links a:focus-visible {
+  color: var(--cs-rust);
+  border-color: var(--cs-line);
+  background: var(--cs-paper);
+  outline: none;
+}
+
+.s2s-nav-links a.is-active {
+  color: var(--cs-paper);
+  background: var(--cs-espresso);
+  border-color: var(--cs-espresso);
+}
+
+.cs-print-btn {
+  flex: 0 0 auto;
+  appearance: none;
+  border: 1.5px solid var(--cs-rust);
+  background: var(--cs-rust);
+  color: var(--cs-paper);
+  border-radius: 6px;
+  padding: 6px 13px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.cs-print-btn:hover,
+.cs-print-btn:focus-visible {
+  background: var(--cs-espresso);
+  border-color: var(--cs-espresso);
+  outline: none;
+}
+
+/* Header */
+.cs-hero {
+  padding: 0 0 14px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--cs-espresso);
+}
+
+.cs-kicker {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cs-rust);
+}
+
+.cs-hero h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(24px, 3.2vw, 34px);
+  line-height: 1.12;
+  margin: 6px 0 8px;
+  color: var(--cs-espresso);
+}
+
+.cs-hook {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: 15.5px;
+  line-height: 1.4;
+  color: var(--cs-muted);
+  max-width: 96ch;
+}
+
+/* Dense 2-column chapter grid */
+.cs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cs-card {
+  background: var(--cs-paper);
+  border: 1px solid var(--cs-line);
+  border-radius: 8px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 0 rgba(58, 46, 38, 0.05);
+}
+
+.cs-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cs-badge {
+  display: inline-block;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--cs-rust);
+  background: var(--cs-sand);
+  border: 1px solid var(--cs-line);
+  border-radius: 4px;
+  padding: 1px 7px;
+}
+
+.cs-read-link {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--cs-rust);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cs-read-link:hover,
+.cs-read-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  outline: none;
+}
+
+.cs-card-title {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 400;
+  font-size: 16.5px;
+  line-height: 1.22;
+  color: var(--cs-espresso);
+}
+
+.cs-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cs-card-title a:hover,
+.cs-card-title a:focus-visible {
+  color: var(--cs-rust);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  outline: none;
+}
+
+.cs-lbl {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.cs-field p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+
+.cs-why .cs-lbl {
+  color: var(--cs-muted);
+}
+
+.cs-why p {
+  color: var(--cs-ink);
+}
+
+.cs-breaks {
+  background: var(--cs-tint);
+  border-left: 3px solid var(--cs-rust);
+  border-radius: 0 5px 5px 0;
+  padding: 6px 9px;
+}
+
+.cs-breaks .cs-lbl {
+  color: var(--cs-rust);
+}
+
+.cs-breaks p {
+  color: var(--cs-espresso);
+}
+
+.cs-takeaway {
+  margin-top: auto;
+  background: var(--cs-espresso);
+  color: var(--cs-paper);
+  border-radius: 5px;
+  padding: 7px 10px;
+}
+
+.cs-takeaway .cs-lbl {
+  color: var(--cs-crema);
+}
+
+.cs-takeaway p {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.38;
+  color: var(--cs-paper);
+  overflow-wrap: anywhere;
+}
+
+/* Quiet source tracking footer */
+.cs-footer {
+  margin-top: 22px;
+  padding-top: 10px;
+  border-top: 1px solid var(--cs-line);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--cs-muted);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .cs-wrap {
+    padding: 14px 14px 36px;
+  }
+  .cs-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .s2s-nav {
+    gap: 8px;
+  }
+  .s2s-nav-links {
+    gap: 4px 6px;
+  }
+  .s2s-nav-links a {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+}
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.3in 0.35in;
+  }
+  html, body {
+    background: #fbf8f2 !important;
+    color: #211a16 !important;
+    font-size: 10.5px;
+    line-height: 1.3;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .s2s-nav,
+  .s2s-jump-trigger,
+  .s2s-jump-overlay,
+  .cs-read-link,
+  .no-print {
+    display: none !important;
+  }
+  .cs-wrap {
+    max-width: 100%;
+    padding: 0;
+  }
+  .cs-hero {
+    padding: 0 0 6px;
+    margin-bottom: 8px;
+    border-bottom: 1.5px solid #3a2e26;
+  }
+  .cs-kicker {
+    font-size: 8.5px;
+  }
+  .cs-hero h1 {
+    font-size: 18px;
+    margin: 2px 0 3px;
+  }
+  .cs-hook {
+    font-size: 10.5px;
+    line-height: 1.3;
+  }
+  .cs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px;
+  }
+  .cs-card {
+    padding: 7px 9px;
+    gap: 4px;
+    border-radius: 5px;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .cs-badge {
+    font-size: 8.5px;
+    padding: 0 5px;
+  }
+  .cs-card-title {
+    font-size: 11.8px;
+    line-height: 1.18;
+  }
+  .cs-lbl {
+    font-size: 7.5px;
+    margin-bottom: 1px;
+  }
+  .cs-field p {
+    font-size: 9.5px;
+    line-height: 1.28;
+  }
+  .cs-breaks {
+    padding: 4px 6px;
+  }
+  .cs-takeaway {
+    padding: 4px 7px;
+  }
+  .cs-takeaway p {
+    font-size: 9.5px;
+    line-height: 1.28;
+  }
+  .cs-footer {
+    margin-top: 8px;
+    padding-top: 5px;
+    font-size: 8px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="cs-wrap">
+  <nav class="s2s-nav no-print" aria-label="Guide navigation">
+    <div class="s2s-nav-links">
+      <a href="index.html">Overview</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="playground.html">Interactive Lab</a>
+      <a href="quiz.html">Mastery Check</a>
+      <a href="briefing.html">Audio Brief</a>
+      <a href="cheatsheet.html" class="is-active" aria-current="page">Cheat Sheet</a>
+    </div>
+    <button type="button" class="cs-print-btn" onclick="window.print()">Print Cheat Sheet</button>
+  </nav>
+
+  <header class="cs-hero">
+    <div class="cs-kicker">1-PAGE QUICK-REFERENCE CHEAT SHEET &#183; 10 CORE CHAPTERS</div>
+    <h1>40 AI-for-Science Startups ($23.14B): Plain-English Market Guide</h1>
+    <p class="cs-hook">Across 40 scientific AI startups raising $23.14 billion in latest rounds, nearly eighty percent of money crowds into two model groups while physical testing labs stay wide open.</p>
+  </header>
+
+  <main class="cs-grid" aria-label="Chapter quick-reference cards">
+      <article class="cs-card" id="ch-01">
+        <div class="cs-card-top">
+          <span class="cs-badge s2s-num">#01</span>
+          <a class="cs-read-link" href="whitepaper.html#sec-01">Read Section 01 &#8594;</a>
+        </div>
+        <h2 class="cs-card-title"><a href="whitepaper.html#sec-01">Five Plain Steps Explain Where Scientific AI Startups Build Real Defensibility</a></h2>
+        <div class="cs-field cs-why">
+          <span class="cs-lbl">Core Why-Question</span>
+          <p>Why do billion-dollar scientific AI startups still depend on slow manual labs, legacy physics solvers, and strict audit trails to ship real products?</p>
+        </div>
+        <div class="cs-field cs-breaks">
+          <span class="cs-lbl">Where It Breaks</span>
+          <p>Funding model weights without funding the physical testing gate leaves expensive models stuck at the lab door.</p>
+        </div>
+        <div class="cs-takeaway">
+          <span class="cs-lbl">1-Line Takeaway</span>
+          <p>Follow the missing physical checking layer instead of chasing the most crowded model-training race.</p>
+        </div>
+      </article>
+      <article class="cs-card" id="ch-02">
+        <div class="cs-card-top">
+          <span class="cs-badge s2s-num">#02</span>
+          <a class="cs-read-link" href="whitepaper.html#sec-02">Read Section 02 &#8594;</a>
+        </div>
+        <h2 class="cs-card-title"><a href="whitepaper.html#sec-02">Automated Research Agents ($2.32B) Repeat Mistakes Without Shared Dead-End Logs</a></h2>
+        <div class="cs-field cs-why">
+          <span class="cs-lbl">Core Why-Question</span>
+          <p>Why do multi-day automated research agents keep rediscovering broken ideas or memorizing published exams?</p>
+        </div>
+        <div class="cs-field cs-breaks">
+          <span class="cs-lbl">Where It Breaks</span>
+          <p>Missing shared dead-end logs and weak test isolation cause multi-day agents to loop on failed branches.</p>
+        </div>
+        <div class="cs-takeaway">
+          <span class="cs-lbl">1-Line Takeaway</span>
+          <p>Shared dead-end logs and leak-proof code test boxes are the missing foundation under automated research agents.</p>
+        </div>
+      </article>
+      <article class="cs-card" id="ch-03">
+        <div class="cs-card-top">
+          <span class="cs-badge s2s-num">#03</span>
+          <a class="cs-read-link" href="whitepaper.html#sec-03">Read Section 03 &#8594;</a>
+        </div>
+        <h2 class="cs-card-title"><a href="whitepaper.html#sec-03">Protein and Antibody Models ($5.64B) Still Rely on Physics and Wet Labs for Real Binding</a></h2>
+        <div class="cs-field cs-why">
+          <span class="cs-lbl">Core Why-Question</span>
+          <p>Why do billion-dollar protein and antibody folding companies still need expensive physics checks and real wet-lab tests before human trials?</p>
+        </div>
+        <div class="cs-field cs-breaks">
+          <span class="cs-lbl">Where It Breaks</span>
+          <p>Dry frozen shape scores miss trapped water bridges, moving pockets, and real antibody manufacturing limits.</p>
+        </div>
+        <div class="cs-takeaway">
+          <span class="cs-lbl">1-Line Takeaway</span>
+          <p>Basic shape folding is rapidly becoming a commodity; lasting value moves to real water-binding physics and fast wet-lab calibration.</p>
+        </div>
+      </article>
+      <article class="cs-card" id="ch-04">
+        <div class="cs-card-top">
+          <span class="cs-badge s2s-num">#04</span>
+          <a class="cs-read-link" href="whitepaper.html#sec-04">Read Section 04 &#8594;</a>
+        </div>
+        <h2 class="cs-card-title"><a href="whitepaper.html#sec-04">Nature-Derived Drugs, Glues and Enzymes ($502M) Win With Private Lab Instruments</a></h2>
+        <div class="cs-field cs-why">
+          <span class="cs-lbl">Core Why-Question</span>
+          <p>Why are smaller drug startups building custom physical lab instruments instead of competing head-on in public protein-folding leaderboards?</p>
+        </div>
+        <div class="cs-field cs-breaks">
+          <span class="cs-lbl">Where It Breaks</span>
+          <p>Without strict tracking of every sample, spectrum, and lab step, complex experimental data turns noisy and unrepeatable.</p>
+        </div>
+        <div class="cs-takeaway">
+          <span class="cs-lbl">1-Line Takeaway</span>
+          <p>Private physical measurement loops beat generic public training data on hard chemical and biological targets.</p>
+        </div>
+      </article>
+      <article class="cs-card" id="ch-05">
+        <div class="cs-card-top">
+          <span class="cs-badge s2s-num">#05</span>
+          <a class="cs-read-link" href="whitepaper.html#sec-05">Read Section 05 &#8594;</a>
+        </div>
+        <h2 class="cs-card-title"><a href="whitepaper.html#sec-05">Virtual Cells ($250M) Get Just 1.1% of Funding While Facing Strict Generalization Gates</a></h2>
+        <div class="cs-field cs-why">
+          <span class="cs-lbl">Core Why-Question</span>
+          <p>Why does the virtual-cell group hold only 1.1% of tracked funding despite aiming to predict how living human cells respond to drugs?</p>
+        </div>
+        <div class="cs-field cs-breaks">
+          <span class="cs-lbl">Where It Breaks</span>
+          <p>Cell models trained on narrow lab dishes fail sharply when tested on unseen human tissues or real patients.</p>
+        </div>
+        <div class="cs-takeaway">
+          <span class="cs-lbl">1-Line Takeaway</span>
+          <p>Virtual-cell winners will combine time-series lab tests, strict unseen holdout checks, and spotless legal sample tracking.</p>
+        </div>
+      </article>
+      <article class="cs-card" id="ch-06">
+        <div class="cs-card-top">
+          <span class="cs-badge s2s-num">#06</span>
+          <a class="cs-read-link" href="whitepaper.html#sec-06">Read Section 06 &#8594;</a>
+        </div>
+        <h2 class="cs-card-title"><a href="whitepaper.html#sec-06">Robotic Wet Labs ($452M) Gate Real Proof Yet Receive Under Two Percent of Funding</a></h2>
+        <div class="cs-field cs-why">
+          <span class="cs-lbl">Core Why-Question</span>
+          <p>Why are robotic wet labs the sharpest underfunded choke point across the entire $23.14 billion scientific AI market?</p>
+        </div>
+        <div class="cs-field cs-breaks">
+          <span class="cs-lbl">Where It Breaks</span>
+          <p>Physical synthesis queues, chemical safety checks, and broken lab gear hold up every upstream generative model.</p>
+        </div>
+        <div class="cs-takeaway">
+          <span class="cs-lbl">1-Line Takeaway</span>
+          <p>Robotic wet labs are the physical proof engine for all of AI biology — heavily underfunded next to upstream model spend.</p>
+        </div>
+      </article>
+      <article class="cs-card" id="ch-07">
+        <div class="cs-card-top">
+          <span class="cs-badge s2s-num">#07</span>
+          <a class="cs-read-link" href="whitepaper.html#sec-07">Read Section 07 &#8594;</a>
+        </div>
+        <h2 class="cs-card-title"><a href="whitepaper.html#sec-07">Materials and Chemistry Platforms ($630M) Pair Fast Atomic Models With Real Test Rigs</a></h2>
+        <div class="cs-field cs-why">
+          <span class="cs-lbl">Core Why-Question</span>
+          <p>Why do promising AI-designed battery and cooling materials fail when real chemical factories try to mix and build them?</p>
+        </div>
+        <div class="cs-field cs-breaks">
+          <span class="cs-lbl">Where It Breaks</span>
+          <p>Ignoring ingredient mixing rules, safety limits, or real shelf stability produces unbuildable lab curiosities.</p>
+        </div>
+        <div class="cs-takeaway">
+          <span class="cs-lbl">1-Line Takeaway</span>
+          <p>Atomic AI earns real factory revenue only when tied straight into multi-ingredient mixing rules and physical testing rigs.</p>
+        </div>
+      </article>
+      <article class="cs-card" id="ch-08">
+        <div class="cs-card-top">
+          <span class="cs-badge s2s-num">#08</span>
+          <a class="cs-read-link" href="whitepaper.html#sec-08">Read Section 08 &#8594;</a>
+        </div>
+        <h2 class="cs-card-title"><a href="whitepaper.html#sec-08">Engineering Simulation ($12.78B) Captures Over Half of All Funding Around 3D Physics and Chip Heat</a></h2>
+        <div class="cs-field cs-why">
+          <span class="cs-lbl">Core Why-Question</span>
+          <p>Why did engineering and hardware physics AI attract more investor money than every other scientific AI group combined?</p>
+        </div>
+        <div class="cs-field cs-breaks">
+          <span class="cs-lbl">Where It Breaks</span>
+          <p>One unchecked heat-warping flaw on a chip or one weak airplane part costs millions in recalls and safety failures.</p>
+        </div>
+        <div class="cs-takeaway">
+          <span class="cs-lbl">1-Line Takeaway</span>
+          <p>Factory physics AI sells certified safety bounds and exact solver fallbacks, never unchecked AI speed alone.</p>
+        </div>
+      </article>
+      <article class="cs-card" id="ch-09">
+        <div class="cs-card-top">
+          <span class="cs-badge s2s-num">#09</span>
+          <a class="cs-read-link" href="whitepaper.html#sec-09">Read Section 09 &#8594;</a>
+        </div>
+        <h2 class="cs-card-title"><a href="whitepaper.html#sec-09">Formal Math, Certified Digital Twins and Live Weather Sensors ($570M) Anchor Zero-Guesswork Proof</a></h2>
+        <div class="cs-field cs-why">
+          <span class="cs-lbl">Core Why-Question</span>
+          <p>What do formal math proof checkers, aircraft-grade digital twins, and 600 weather balloons have in common?</p>
+        </div>
+        <div class="cs-field cs-breaks">
+          <span class="cs-lbl">Where It Breaks</span>
+          <p>Without live physical readings or strict proof checkers, scientific AI drifts away from real-world truth.</p>
+        </div>
+        <div class="cs-takeaway">
+          <span class="cs-lbl">1-Line Takeaway</span>
+          <p>Exact formal proof checkers and private physical sensor fleets are the gold standard of zero-guesswork AI.</p>
+        </div>
+      </article>
+      <article class="cs-card" id="ch-10">
+        <div class="cs-card-top">
+          <span class="cs-badge s2s-num">#10</span>
+          <a class="cs-read-link" href="whitepaper.html#sec-10">Read Section 10 &#8594;</a>
+        </div>
+        <h2 class="cs-card-title"><a href="whitepaper.html#sec-10">Physical Checking Tools and Fast Lab Loops Will Beat Pure Model Races Through 2031</a></h2>
+        <div class="cs-field cs-why">
+          <span class="cs-lbl">Core Why-Question</span>
+          <p>Where should founders and investors put money over the next five years given $23.14 billion already committed to scientific AI?</p>
+        </div>
+        <div class="cs-field cs-breaks">
+          <span class="cs-lbl">Where It Breaks</span>
+          <p>Startups that build thin chat fronts without owning real lab assays, proof checkers, or certified bounds get squeezed out by falling model prices.</p>
+        </div>
+        <div class="cs-takeaway">
+          <span class="cs-lbl">1-Line Takeaway</span>
+          <p>Back the physical and formal checking gates that all forty scientific AI leaders must pass to ship safely.</p>
+        </div>
+      </article>
+  </main>
+
+  <footer class="cs-footer">
+    Source tracking: review_status: "draft_awaiting_meaning_review" &#183; claims_allowed: false &#183; Compiled verbatim from content/first-principles-canonical.md.
+  </footer>
+</div>
+<script src="s2s/kit/s2s-jump.js" defer></script>
+</body>
+</html>
