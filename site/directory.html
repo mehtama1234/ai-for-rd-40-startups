@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>40 Startups Directory &amp; Funding-Gap Explorer ($23.14B)</title>
+<link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
+<style>
+  @font-face { font-family:'Fraunces'; font-style:normal; font-weight:400; font-display:swap; src:url('s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Fraunces'; font-style:italic; font-weight:400; font-display:swap; src:url('s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
+  @font-face { font-family:'Inter Tight'; font-style:normal; font-weight:400; font-display:swap; src:url('s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Inter Tight'; font-style:normal; font-weight:500; font-display:swap; src:url('s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family:'JetBrains Mono'; font-style:normal; font-weight:400; font-display:swap; src:url('s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family:'JetBrains Mono'; font-style:normal; font-weight:500; font-display:swap; src:url('s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+
+  :root {
+    --p2c-page: #f4ede1; --p2c-paper: #fbf8f2; --p2c-sand: #ece4d5; --p2c-line: #dccfba;
+    --p2c-ink: #211a16; --p2c-esp: #3a2e26; --p2c-esp-2: #4a3a2f; --p2c-mute: #54493f;
+    --p2c-rust: #9b4019; --p2c-peach: #e3b98f; --p2c-peach-deep: #d3a273; --p2c-tint: #f5e6d3;
+    --p2c-mid: #8f7d69; --p2c-on-dark: #f4ede1; --p2c-on-dark-mute: #c9b8a2;
+  }
+
+  * { box-sizing:border-box; }
+  html, body { max-width:100%; overflow-x:hidden; }
+  body {
+    margin:0; background:var(--p2c-page); color:var(--p2c-ink);
+    font-family:"Inter Tight",system-ui,sans-serif; line-height:1.55;
+  }
+  .s2s-wrap { max-width:1160px; margin:0 auto; padding:26px 22px 64px; }
+
+  /* Top Navigation */
+  .s2s-nav {
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
+    gap:10px 16px; padding-bottom:14px; border-bottom:1px solid var(--p2c-line);
+    font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--p2c-mute);
+  }
+  .s2s-brand { font-weight:500; color:var(--p2c-esp); letter-spacing:0.03em; }
+  .s2s-nav-links { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+  .s2s-nav-links a {
+    color:var(--p2c-rust); text-decoration:none; font-weight:500; padding:3px 0;
+  }
+  .s2s-nav-links a:hover { text-decoration:underline; text-underline-offset:3px; }
+  .s2s-nav-links a.is-active {
+    color:var(--p2c-paper); background:var(--p2c-rust); padding:4px 10px; border-radius:999px;
+  }
+
+  /* Hero */
+  .s2s-hero { padding:26px 0 22px; border-bottom:2px solid var(--p2c-esp); }
+  .s2s-kicker {
+    font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--p2c-rust); font-weight:500;
+  }
+  .s2s-hero h1 {
+    font-family:"Fraunces",Georgia,serif; font-weight:400;
+    font-size:clamp(28px,4vw,44px); line-height:1.1; margin:8px 0 10px; color:var(--p2c-esp);
+  }
+  .s2s-sub {
+    font-family:"Fraunces",Georgia,serif; font-size:18px; color:var(--p2c-mute);
+    margin:0 0 18px; line-height:1.42; max-width:860px;
+  }
+
+  /* KPI Strip */
+  .kpi-strip {
+    display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin-top:16px;
+  }
+  .kpi-box {
+    background:var(--p2c-paper); border:1px solid var(--p2c-line); border-radius:8px;
+    padding:12px 14px;
+  }
+  .kpi-box.kpi-dark { background:var(--p2c-esp); border-color:var(--p2c-esp-2); color:var(--p2c-on-dark); }
+  .kpi-val {
+    display:block; font-family:"Fraunces",Georgia,serif; font-size:26px; line-height:1.15;
+    color:var(--p2c-esp);
+  }
+  .kpi-box.kpi-dark .kpi-val { color:var(--p2c-peach); }
+  .kpi-lbl {
+    display:block; font-family:"JetBrains Mono",monospace; font-size:10.5px;
+    text-transform:uppercase; letter-spacing:0.06em; color:var(--p2c-mute); margin-top:4px;
+  }
+  .kpi-box.kpi-dark .kpi-lbl { color:var(--p2c-on-dark-mute); }
+
+  /* Chart Card */
+  .chart-card {
+    background:var(--p2c-paper); border:1px solid var(--p2c-line); border-radius:10px;
+    padding:18px 20px 14px; margin:22px 0;
+  }
+  .chart-head {
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
+    gap:8px; margin-bottom:10px;
+  }
+  .chart-legend {
+    display:flex; flex-wrap:wrap; gap:8px 16px; font-family:"JetBrains Mono",monospace;
+    font-size:11px; color:var(--p2c-mute); margin:0 0 10px;
+  }
+  .chart-legend span { display:inline-flex; align-items:center; gap:6px; }
+  .chart-legend i { display:inline-block; width:14px; height:10px; border-radius:2px; }
+  .svg-stage { width:100%; overflow:hidden; }
+  .svg-bar-row { cursor:pointer; outline:none; }
+  .svg-bar-row:hover .svg-row-hit,
+  .svg-bar-row:focus .svg-row-hit { fill:rgba(155,64,25,0.08); }
+  .svg-bar-row.is-selected .svg-row-hit { fill:#f5e6d3; stroke:#9b4019; stroke-width:1.2; }
+  .svg-bar-row.is-dimmed { opacity:0.42; }
+
+  /* Controls */
+  .controls-panel {
+    background:var(--p2c-paper); border:1px solid var(--p2c-line); border-radius:10px;
+    padding:16px 18px; margin:18px 0 20px;
+  }
+  .controls-top {
+    display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;
+  }
+  .search-wrap { flex:1 1 280px; min-width:0; position:relative; }
+  .search-input {
+    width:100%; padding:10px 14px; border-radius:6px; border:1.5px solid var(--p2c-line);
+    background:var(--p2c-page); color:var(--p2c-ink); font-family:"Inter Tight",sans-serif;
+    font-size:14.5px; outline:none;
+  }
+  .search-input:focus { border-color:var(--p2c-rust); background:var(--p2c-paper); }
+  .sort-group {
+    display:inline-flex; flex-wrap:wrap; gap:6px; align-items:center;
+  }
+  .sort-label {
+    font-family:"JetBrains Mono",monospace; font-size:11px; text-transform:uppercase;
+    color:var(--p2c-mute); margin-right:2px;
+  }
+  .sort-btn {
+    padding:8px 12px; border-radius:6px; border:1px solid var(--p2c-line);
+    background:var(--p2c-page); color:var(--p2c-esp); font-family:"JetBrains Mono",monospace;
+    font-size:11.5px; font-weight:500; cursor:pointer;
+  }
+  .sort-btn:hover { border-color:var(--p2c-rust); color:var(--p2c-rust); }
+  .sort-btn.is-active {
+    background:var(--p2c-esp); color:var(--p2c-paper); border-color:var(--p2c-esp);
+  }
+
+  .pills-row {
+    display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; padding-top:12px;
+    border-top:1px solid var(--p2c-line);
+  }
+  .filter-pill {
+    padding:6px 11px; border-radius:999px; border:1px solid var(--p2c-line);
+    background:var(--p2c-page); color:var(--p2c-esp); font-family:"Inter Tight",sans-serif;
+    font-size:12.5px; font-weight:500; cursor:pointer; display:inline-flex; align-items:center; gap:6px;
+  }
+  .filter-pill .pill-sub {
+    font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--p2c-mute);
+  }
+  .filter-pill:hover { border-color:var(--p2c-rust); }
+  .filter-pill.is-active {
+    background:var(--p2c-rust); border-color:var(--p2c-rust); color:var(--p2c-paper);
+  }
+  .filter-pill.is-active .pill-sub { color:var(--p2c-peach); }
+
+  .status-bar {
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
+    gap:8px; margin:12px 0 14px; font-family:"JetBrains Mono",monospace; font-size:12px;
+    color:var(--p2c-mute);
+  }
+  .reset-btn {
+    padding:5px 11px; border-radius:6px; border:1px solid var(--p2c-rust);
+    background:var(--p2c-tint); color:var(--p2c-rust); font-family:"JetBrains Mono",monospace;
+    font-size:11px; font-weight:500; cursor:pointer;
+  }
+  .reset-btn[hidden] { display:none; }
+
+  /* Startup Cards Grid */
+  .cards-grid {
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:16px;
+  }
+  .startup-card {
+    background:var(--p2c-paper); border:1px solid var(--p2c-line); border-radius:10px;
+    padding:16px 18px; display:flex; flex-direction:column; gap:10px;
+    transition:border-color 0.15s ease; min-width:0;
+  }
+  .startup-card:hover { border-color:var(--p2c-rust); }
+  .startup-card[hidden] { display:none; }
+
+  .card-top {
+    display:flex; justify-content:space-between; align-items:flex-start; gap:10px;
+  }
+  .card-title-group { display:flex; align-items:baseline; gap:8px; min-width:0; }
+  .rank-pill {
+    font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--p2c-mute);
+    flex:0 0 auto;
+  }
+  .startup-card h3 {
+    margin:0; font-family:"Fraunces",Georgia,serif; font-weight:400; font-size:19px;
+    line-height:1.2; color:var(--p2c-esp); word-break:break-word;
+  }
+  .funding-badge {
+    flex:0 0 auto; padding:3px 9px; border-radius:6px;
+    background:var(--p2c-esp); color:var(--p2c-peach);
+    font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:500;
+    white-space:nowrap;
+  }
+
+  .card-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; }
+  .cluster-badge {
+    padding:3px 8px; border-radius:5px; font-family:"JetBrains Mono",monospace;
+    font-size:10.5px; font-weight:500; cursor:pointer; border:1px solid var(--p2c-line);
+    text-align:left;
+  }
+  .badge-top { background:var(--p2c-tint); color:var(--p2c-rust); border-color:var(--p2c-rust); }
+  .badge-major { background:var(--p2c-sand); color:var(--p2c-esp); border-color:var(--p2c-mid); }
+  .badge-vertical { background:var(--p2c-page); color:var(--p2c-esp); border-color:var(--p2c-peach-deep); }
+  .badge-bottleneck {
+    background:repeating-linear-gradient(45deg, #f4ede1 0 4px, #ece4d5 4px 6px);
+    color:var(--p2c-rust); border-color:var(--p2c-rust);
+  }
+  .meta-loc {
+    font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--p2c-mute);
+  }
+
+  .card-body { display:flex; flex-direction:column; gap:8px; flex:1 1 auto; }
+  .card-field {
+    background:var(--p2c-page); border:1px solid var(--p2c-line); border-radius:6px;
+    padding:9px 11px;
+  }
+  .card-field.field-wall {
+    background:var(--p2c-tint); border-left:3px solid var(--p2c-rust);
+  }
+  .card-field.field-gap {
+    background:var(--p2c-sand); border-left:3px solid var(--p2c-esp);
+  }
+  .field-label {
+    display:block; font-family:"JetBrains Mono",monospace; font-size:10px;
+    text-transform:uppercase; letter-spacing:0.06em; color:var(--p2c-mute);
+    margin-bottom:3px; font-weight:500;
+  }
+  .field-wall .field-label { color:var(--p2c-rust); }
+  .field-gap .field-label { color:var(--p2c-esp); }
+  .card-field p { margin:0; font-size:13.5px; line-height:1.45; color:var(--p2c-ink); }
+
+  .card-foot {
+    padding-top:8px; border-top:1px solid var(--p2c-line);
+    font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--p2c-mute);
+    word-break:break-word;
+  }
+
+  .empty-state {
+    background:var(--p2c-paper); border:1px dashed var(--p2c-mid); border-radius:10px;
+    padding:30px 20px; text-align:center; color:var(--p2c-mute); font-size:15px;
+  }
+  .empty-state[hidden] { display:none; }
+
+  footer {
+    margin-top:36px; padding-top:14px; border-top:1px solid var(--p2c-line);
+    font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--p2c-mute);
+  }
+
+  @media (max-width: 820px) {
+    .kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 540px) {
+    .s2s-wrap { padding:18px 14px 48px; }
+    .cards-grid { grid-template-columns:minmax(0, 1fr); }
+    .kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    .card-top { flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="s2s-wrap">
+  <nav class="s2s-nav" aria-label="Primary Navigation">
+    <span class="s2s-brand">40 AI-FOR-SCIENCE STARTUPS ($23.14B)</span>
+    <div class="s2s-nav-links">
+      <a href="index.html">Overview</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Keynote Deck</a>
+      <a href="playground.html">Interactive Lab</a>
+      <a href="quiz.html">Mastery Check</a>
+      <a href="sources.html">Sources</a>
+      <a href="briefing.html">Audio Brief</a>
+      <a href="directory.html" class="is-active" aria-current="page">40 Startups</a>
+    </div>
+  </nav>
+
+  <header class="s2s-hero">
+    <div class="s2s-kicker">INTERACTIVE DIRECTORY · FUNDING-GAP EXPLORER</div>
+    <h1>40 AI-for-Science Startups ($23.14B)</h1>
+    <p class="s2s-sub"><em>Every startup dossier from our local matrix and 40 deep-dive files, sorted by funding, cluster, and the physical checking wall that still gates real deployment.</em></p>
+    <div class="kpi-strip">
+      <div class="kpi-box"><span class="kpi-val s2s-num">40</span><span class="kpi-lbl">Tracked Startups</span></div>
+      <div class="kpi-box kpi-dark"><span class="kpi-val s2s-num">$23.14B</span><span class="kpi-lbl">Latest Public Rounds</span></div>
+      <div class="kpi-box"><span class="kpi-val s2s-num">79.6%</span><span class="kpi-lbl">Top 2 Model Clusters</span></div>
+      <div class="kpi-box"><span class="kpi-val s2s-num">3.0%</span><span class="kpi-lbl">Wet Labs + Virtual Cells</span></div>
+    </div>
+  </header>
+
+  <section class="chart-card" aria-label="Funding by Cluster Bar Chart">
+    <div class="chart-head">
+      <span class="s2s-kicker">WHERE $23.14B IN LATEST ROUNDS ACTUALLY GOES</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#54493f;">8 Clusters · 5 Startups Each</span>
+    </div>
+    <p class="chart-legend">
+      <span><i style="background:#9b4019"></i>Over half of all capital</span>
+      <span><i style="background:#3a2e26"></i>Major model cluster</span>
+      <span><i style="background:#d3a273"></i>Specialized vertical</span>
+      <span><i style="background:repeating-linear-gradient(45deg,#ece4d5 0 3px,#dccfba 3px 5px);border-right:2px solid #9b4019"></i>Underfunded physical / causal gate</span>
+    </p>
+    <div class="svg-stage">
+      <svg id="cluster-bar-svg" viewBox="0 0 760 320" width="100%" role="img" aria-label="Funding by cluster across 40 AI-for-science startups totaling $23.14B">
+  <defs>
+    <pattern id="dirHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#ece4d5"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#9b4019" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+  <text x="12" y="18" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#54493f">CLUSTER (5 STARTUPS EACH)</text>
+  <text x="234" y="18" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#9b4019">CLICK ANY BAR TO FILTER DIRECTORY BELOW</text>
+  <text x="622" y="18" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#54493f">TOTAL · SHARE</text>
+  <line x1="12" y1="26" x2="748" y2="26" stroke="#dccfba" stroke-width="1"/>
+  <g class="svg-bar-row" data-cluster="C7" tabindex="0" role="button" aria-label="Filter by Engineering &amp; Physics Sim: $12.78B (55.2%)"><rect class="svg-row-hit" x="4" y="32" width="752" height="30" rx="5" fill="transparent"/><text x="12" y="51" font-family="Inter Tight, sans-serif" font-size="12" font-weight="500" fill="#211a16">Engineering &amp; Physics Sim</text><rect x="234" y="36" width="376" height="22" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/><rect class="svg-bar-fill" x="234" y="36" width="376.0" height="22" rx="4" fill="#9b4019" stroke="#9b4019" stroke-width="1"/><text x="622" y="51" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500" fill="#3a2e26">$12.78B (55.2%)</text></g><g class="svg-bar-row" data-cluster="C2" tabindex="0" role="button" aria-label="Filter by Biomolecular &amp; Antibody: $5.64B (24.4%)"><rect class="svg-row-hit" x="4" y="66" width="752" height="30" rx="5" fill="transparent"/><text x="12" y="85" font-family="Inter Tight, sans-serif" font-size="12" font-weight="500" fill="#211a16">Biomolecular &amp; Antibody</text><rect x="234" y="70" width="376" height="22" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/><rect class="svg-bar-fill" x="234" y="70" width="165.9" height="22" rx="4" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/><text x="622" y="85" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500" fill="#3a2e26">$5.64B (24.4%)</text></g><g class="svg-bar-row" data-cluster="C1" tabindex="0" role="button" aria-label="Filter by Research Agents: $2.32B (10.0%)"><rect class="svg-row-hit" x="4" y="100" width="752" height="30" rx="5" fill="transparent"/><text x="12" y="119" font-family="Inter Tight, sans-serif" font-size="12" font-weight="500" fill="#211a16">Research Agents</text><rect x="234" y="104" width="376" height="22" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/><rect class="svg-bar-fill" x="234" y="104" width="68.2" height="22" rx="4" fill="#3a2e26" stroke="#3a2e26" stroke-width="1"/><text x="622" y="119" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500" fill="#3a2e26">$2.32B (10.0%)</text></g><g class="svg-bar-row" data-cluster="C6" tabindex="0" role="button" aria-label="Filter by Materials &amp; Chemistry: $0.63B (2.7%)"><rect class="svg-row-hit" x="4" y="134" width="752" height="30" rx="5" fill="transparent"/><text x="12" y="153" font-family="Inter Tight, sans-serif" font-size="12" font-weight="500" fill="#211a16">Materials &amp; Chemistry</text><rect x="234" y="138" width="376" height="22" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/><rect class="svg-bar-fill" x="234" y="138" width="18.5" height="22" rx="4" fill="#d3a273" stroke="#8f7d69" stroke-width="1"/><text x="622" y="153" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500" fill="#3a2e26">$0.63B (2.7%)</text></g><g class="svg-bar-row" data-cluster="C8" tabindex="0" role="button" aria-label="Filter by Formal Math &amp; Weather: $0.57B (2.5%)"><rect class="svg-row-hit" x="4" y="168" width="752" height="30" rx="5" fill="transparent"/><text x="12" y="187" font-family="Inter Tight, sans-serif" font-size="12" font-weight="500" fill="#211a16">Formal Math &amp; Weather</text><rect x="234" y="172" width="376" height="22" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/><rect class="svg-bar-fill" x="234" y="172" width="16.8" height="22" rx="4" fill="#d3a273" stroke="#8f7d69" stroke-width="1"/><text x="622" y="187" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500" fill="#3a2e26">$0.57B (2.5%)</text></g><g class="svg-bar-row" data-cluster="C3" tabindex="0" role="button" aria-label="Filter by Small Molecules &amp; Enzymes: $0.50B (2.2%)"><rect class="svg-row-hit" x="4" y="202" width="752" height="30" rx="5" fill="transparent"/><text x="12" y="221" font-family="Inter Tight, sans-serif" font-size="12" font-weight="500" fill="#211a16">Small Molecules &amp; Enzymes</text><rect x="234" y="206" width="376" height="22" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/><rect class="svg-bar-fill" x="234" y="206" width="14.8" height="22" rx="4" fill="#d3a273" stroke="#8f7d69" stroke-width="1"/><text x="622" y="221" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500" fill="#3a2e26">$0.50B (2.2%)</text></g><g class="svg-bar-row" data-cluster="C5" tabindex="0" role="button" aria-label="Filter by Autonomous Wet Labs: $0.45B (2.0%)"><rect class="svg-row-hit" x="4" y="236" width="752" height="30" rx="5" fill="transparent"/><text x="12" y="255" font-family="Inter Tight, sans-serif" font-size="12" font-weight="500" fill="#211a16">Autonomous Wet Labs</text><rect x="234" y="240" width="376" height="22" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/><rect class="svg-bar-fill" x="234" y="240" width="13.3" height="22" rx="4" fill="url(#dirHatch)" stroke="#9b4019" stroke-width="1"/><text x="622" y="255" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500" fill="#3a2e26">$0.45B (2.0%)</text></g><g class="svg-bar-row" data-cluster="C4" tabindex="0" role="button" aria-label="Filter by Virtual Cells &amp; Targets: $0.25B (1.1%)"><rect class="svg-row-hit" x="4" y="270" width="752" height="30" rx="5" fill="transparent"/><text x="12" y="289" font-family="Inter Tight, sans-serif" font-size="12" font-weight="500" fill="#211a16">Virtual Cells &amp; Targets</text><rect x="234" y="274" width="376" height="22" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/><rect class="svg-bar-fill" x="234" y="274" width="12.0" height="22" rx="4" fill="url(#dirHatch)" stroke="#9b4019" stroke-width="1"/><text x="622" y="289" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500" fill="#3a2e26">$0.25B (1.1%)</text></g>
+  <text x="12" y="314" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Top 2 clusters: $18.42B (79.6%) · Hatched physical &amp; causal proof gates: $0.70B (3.0%)</text>
+</svg>
+    </div>
+  </section>
+
+  <section class="controls-panel" aria-label="Directory Search and Filters">
+    <div class="controls-top">
+      <div class="search-wrap">
+        <label for="dir-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search 40 startups</label>
+        <input id="dir-search" class="search-input" type="search" placeholder="Search company, cluster, physical wall, or market gap..."/>
+      </div>
+      <div class="sort-group" role="group" aria-label="Sort startups">
+        <span class="sort-label">Sort:</span>
+        <button type="button" class="sort-btn is-active" data-sort="funding">Highest Funding</button>
+        <button type="button" class="sort-btn" data-sort="alpha">Alphabetical</button>
+        <button type="button" class="sort-btn" data-sort="cluster">Cluster</button>
+      </div>
+    </div>
+    <div class="pills-row" id="cluster-pills" role="group" aria-label="Filter by cluster">
+      <button type="button" class="filter-pill is-active" data-cluster="ALL">All 40 <span class="pill-sub">$23.14B</span></button><button type="button" class="filter-pill" data-cluster="C7">C7 · Engineering &amp; Physics Sim <span class="pill-sub">$12.78B</span></button><button type="button" class="filter-pill" data-cluster="C2">C2 · Biomolecular &amp; Antibody <span class="pill-sub">$5.64B</span></button><button type="button" class="filter-pill" data-cluster="C1">C1 · Research Agents <span class="pill-sub">$2.32B</span></button><button type="button" class="filter-pill" data-cluster="C6">C6 · Materials &amp; Chemistry <span class="pill-sub">$0.63B</span></button><button type="button" class="filter-pill" data-cluster="C8">C8 · Formal Math &amp; Weather <span class="pill-sub">$0.57B</span></button><button type="button" class="filter-pill" data-cluster="C3">C3 · Small Molecules &amp; Enzymes <span class="pill-sub">$0.50B</span></button><button type="button" class="filter-pill" data-cluster="C5">C5 · Autonomous Wet Labs <span class="pill-sub">$0.45B</span></button><button type="button" class="filter-pill" data-cluster="C4">C4 · Virtual Cells &amp; Targets <span class="pill-sub">$0.25B</span></button>
+    </div>
+  </section>
+
+  <div class="status-bar">
+    <span id="dir-status">Showing 40 of 40 startups · $23.14B combined latest rounds</span>
+    <button type="button" id="dir-reset" class="reset-btn" hidden>Reset Filters</button>
+  </div>
+
+  <main id="cards-grid" class="cards-grid" aria-live="polite">
+    <article class="startup-card" data-rank="1" data-funding="12000.0" data-name="project prometheus" data-cluster="C7" data-cluster-name="engineering &amp; physics sim">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#01</span>
+      <h3>Project Prometheus</h3>
+    </div>
+    <span class="funding-badge s2s-num">$12B Series B</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-top" data-filter-cluster="C7">C7 · Engineering &amp; Physics Sim</button>
+    <span class="meta-loc">San Francisco</span>
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Physical AI, &quot;Artificial General Engineer,&quot; industrial engineering &amp; simulation. Core stack: Stealth &quot;Artificial General Engineer&quot; physical world models.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs 3D CAD/mesh world-model &amp; solver residual gates before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: Needs 3D B-rep/mesh data contracts, GPU neural-operator inference verification hooks, and non-pharma engineering certification templates.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: Undisclosed (stealth)</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="2" data-funding="5000.0" data-name="isomorphic labs" data-cluster="C2" data-cluster-name="biomolecular &amp; antibody">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#02</span>
+      <h3>Isomorphic Labs</h3>
+    </div>
+    <span class="funding-badge s2s-num">$5B Series C</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-major" data-filter-cluster="C2">C2 · Biomolecular &amp; Antibody</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>AI-first small-molecule &amp; biologics rational drug design. Core stack: AlphaFold 3 &amp; IsoDDE joint co-folding + FEP-exceeding affinity.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs managed multi-node GPU inference + FEP escalation before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: Wire sdl_multifidelity and sdl_foundation_lab_router to live multi-node GPU co-folding + OpenMM/FEP queues.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: AF3 (Nature 2024), IsoDDE Tech Report (2026)</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="3" data-funding="1200.0" data-name="discovery loop" data-cluster="C1" data-cluster-name="research agents">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#03</span>
+      <h3>Discovery Loop</h3>
+    </div>
+    <span class="funding-badge s2s-num">$1.2B Seed</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-major" data-filter-cluster="C1">C1 · Research Agents</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Autonomous scientific &amp; ML research loops (ML infra first; medicine, materials, clean energy long-term). Core stack: Stealth closed-loop AI for ML &amp; science self-acceleration.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs multi-day parallel tree orchestration &amp; GPU budgets before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: deliver plug-in multi-day parallel tree orchestration &amp; gpu budgets as a neutral gate.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: Undisclosed (stealth PBC)</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="4" data-funding="1000.0" data-name="mirendil" data-cluster="C1" data-cluster-name="research agents">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#04</span>
+      <h3>Mirendil</h3>
+    </div>
+    <span class="funding-badge s2s-num">$1B Series A</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-major" data-filter-cluster="C1">C1 · Research Agents</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Autonomous AI R&amp;D, self-accelerating model training, long-context coding &amp; experiment orchestration. Core stack: Mirendil-Base, 10M-ctx Fern 0.1, multi-day Lor swarms.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs persistent world-model memory &amp; 10M-token streaming before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: deliver plug-in persistent world-model memory &amp; 10m-token streaming as a neutral gate.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: Undisclosed weights/harnesses</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="5" data-funding="450.0" data-name="cuspai" data-cluster="C6" data-cluster-name="materials &amp; chemistry">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#05</span>
+      <h3>CuspAI</h3>
+    </div>
+    <span class="funding-badge s2s-num">$450M Series B</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-vertical" data-filter-cluster="C6">C6 · Materials &amp; Chemistry</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Inverse AI materials discovery: DAC/CO2 capture, PFAS water remediation, semiconductors. Core stack: MIRA / MOFGEN diffusion + LLM + MD inverse materials.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs gPU MLIP/diffusion runner + XRD/BET rig ingestion before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: GPU-backed periodic diffusion and universal MLIP relaxation ahead of DFT.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: OpenDAC, A*STAR/Kemira</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="6" data-funding="400.0" data-name="chai discovery" data-cluster="C2" data-cluster-name="biomolecular &amp; antibody">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#06</span>
+      <h3>Chai Discovery</h3>
+    </div>
+    <span class="funding-badge s2s-num">$400M Series C</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-major" data-filter-cluster="C2">C2 · Biomolecular &amp; Antibody</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Foundation models for biomolecular co-folding &amp; de novo antibody/binder design. Core stack: Chai-1 (Apache 2.0) &amp; Chai-2/3 zero-shot de novo antibodies.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs epitope-conditioned CDR-H3 sampling + cryo-EM RMSD before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: Add native chai-lab GPU inference workers and an IMGT/IgG1 developability + SPR/BLI LIMS connector.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: chai-lab, Chai-2 bioRxiv (52 antigens)</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="7" data-funding="311.0" data-name="enveda biosciences" data-cluster="C3" data-cluster-name="small molecules &amp; enzymes">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#07</span>
+      <h3>Enveda Biosciences</h3>
+    </div>
+    <span class="funding-badge s2s-num">$311M Series E</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-vertical" data-filter-cluster="C3">C3 · Small Molecules &amp; Enzymes</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Nature-derived small molecules, metabolomics, inflammation &amp; metabolic disease. Core stack: PRISM (1.2B spectra) &amp; MS2Mol metabolomics-to-drug.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs native .mzML/.raw LC-MS/MS &amp; fractionation sample history before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: deliver plug-in native .mzml/.raw lc-ms/ms &amp; fractionation sample history as a neutral gate.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: MS2Mol ChemRxiv 2023, ENV-294 Ph1b</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="8" data-funding="300.0" data-name="physicsx" data-cluster="C7" data-cluster-name="engineering &amp; physics sim">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#08</span>
+      <h3>PhysicsX</h3>
+    </div>
+    <span class="funding-badge s2s-num">$300M Series B</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-top" data-filter-cluster="C7">C7 · Engineering &amp; Physics Sim</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>AI-accelerated engineering simulation, Large Physics Models (LPMs), generative design. Core stack: LGM-Aero (25M+ meshes), PXNetCar RANS Data Factory.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs 3D unstructured mesh core engine + CFD/FEA OOD fallback before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: Needs 3D VTK/CGNS mesh field contracts, cloud CFD/FEA batch orchestration, and spatial OOD fallback triggers.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: Model reports &amp; Siemens/AWS stack</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="9" data-funding="250.0" data-name="vinci" data-cluster="C7" data-cluster-name="engineering &amp; physics sim">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#09</span>
+      <h3>Vinci</h3>
+    </div>
+    <span class="funding-badge s2s-num">$250M Series B</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-top" data-filter-cluster="C7">C7 · Engineering &amp; Physics Sim</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Physics-driven AI simulation for semiconductors, 2.5D/3D IC thermal &amp; warpage, hardware. Core stack: Air-gapped 2.5D/3D IC thermal &amp; warpage physics AI.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs eDA (GDSII/ODB++) + thermo-elastic PDE residual gate before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: Needs GDSII/ODB++/STEP stack parsers, multi-scale 3D thermal-warpage verifiers, and JEDEC packaging signoff rules.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: Kabaria Universal Meshes (Stanford)</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="10" data-funding="215.0" data-name="warp sciences" data-cluster="C5" data-cluster-name="autonomous wet labs">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#10</span>
+      <h3>Warp Sciences</h3>
+    </div>
+    <span class="funding-badge s2s-num">$215M Series A</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-bottleneck" data-filter-cluster="C5">C5 · Autonomous Wet Labs</button>
+    <span class="meta-loc">South San Francisco, CA</span>
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Automated medicinal chemistry CRO; U.S. preclinical lead-tuning analog synthesis. Core stack: Robotic synthesis/purification workcells + wearable teleop.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs chemical precursor biosecurity + VLA/tactile live sensor data before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: Organic synthesis &amp; purification ops (reflux, inert purge, phase separation, rotavap, prep-HPLC) and robot-arm/VLA skill abstractions.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: Trade secrets</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="11" data-funding="210.0" data-name="tomorrow.io" data-cluster="C8" data-cluster-name="formal math &amp; weather">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#11</span>
+      <h3>Tomorrow.io</h3>
+    </div>
+    <span class="funding-badge s2s-num">$210M Series F</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-vertical" data-filter-cluster="C8">C8 · Formal Math &amp; Weather</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Space-based weather intelligence, proprietary satellite constellation &amp; AI forecasting. Core stack: DeepSky Ka-band radar + TMS CubeSats, ICGen/FOCUS DA.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs 4D Zarr/GRIB2 data grids + all-sky radiative transfer DA before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: SDL-OS lacks geospatial data grid/GRIB2/Zarr contracts, radiative-transfer observation operators (CRTM/all-sky DA), and chance-based weather skill verification....</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: NOAA/NASA evals, AMS/QJRMS</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="12" data-funding="200.0" data-name="axiom math" data-cluster="C8" data-cluster-name="formal math &amp; weather">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#12</span>
+      <h3>Axiom Math</h3>
+    </div>
+    <span class="funding-badge s2s-num">$200M Series A</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-vertical" data-filter-cluster="C8">C8 · Formal Math &amp; Weather</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Formal proof models, Lean 4 automated theorem proving &amp; &quot;Verified AI&quot;. Core stack: AxiomProver + open-source AXLE Lean 4 cloud engine.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs live parallel Lean 4 / Mathlib core engine verifier before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: SDL-OS&#x27;s FormalGen checks are Python unit/range assertions, not real Lean 4 core engine proofs; it has no Lean 4 / Mathlib toolchain runner, autoformalizer, or....</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: AXLE arXiv, Putnam 12/12, Stacks</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="13" data-funding="140.0" data-name="basecamp research" data-cluster="C4" data-cluster-name="virtual cells &amp; targets">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#13</span>
+      <h3>Basecamp Research</h3>
+    </div>
+    <span class="funding-badge s2s-num">$140M Series C</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-bottleneck" data-filter-cluster="C4">C4 · Virtual Cells &amp; Targets</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Biodiversity-sourced biological foundation models, programmable gene insertion (aiPGI), in vivo cell therapy. Core stack: BaseData biodiversity metagenomics, EDEN, aiPGI, ZymCTRL.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs nagoya Protocol / ABS bio-origin origin tracking ledger before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: sdl_reproducibility_ledger / sdl_biosecurity_screening.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: EDEN/aiPGI &amp; ZymCTRL bioRxiv, Tome IP</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="14" data-funding="130.0" data-name="dulo" data-cluster="C7" data-cluster-name="engineering &amp; physics sim">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#14</span>
+      <h3>Dulo</h3>
+    </div>
+    <span class="funding-badge s2s-num">$130M Seed</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-top" data-filter-cluster="C7">C7 · Engineering &amp; Physics Sim</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Foundation models for hardware design &amp; engineering (&quot;Engineering Superintelligence&quot;). Core stack: Stealth hardware foundation models (&quot;Eng. Superintelligence&quot;).</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs 3D B-Rep CAD + GD&amp;T tolerance graph contracts before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: Needs parametric CAD/GD&amp;T tolerance graphs, cross-domain MCAD/ECAD/FEA coupling, and automated FMEA reliability gates.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: Undisclosed (stealth)</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="15" data-funding="110.0" data-name="boltz" data-cluster="C2" data-cluster-name="biomolecular &amp; antibody">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#15</span>
+      <h3>Boltz</h3>
+    </div>
+    <span class="funding-badge s2s-num">$110M Series A</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-major" data-filter-cluster="C2">C2 · Biomolecular &amp; Antibody</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Open-core biomolecular structure + affinity foundation models &amp; managed discovery API. Core stack: Boltz-1/2 (MIT) joint structure + &gt;1,000x FEP affinity.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs managed GPU boltz runner + MMseqs2 MSA cache before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: Mount live boltz GPU batch inference + MMseqs2 MSA cache behind Workbench 09&#x27;s /api/cofold/predict endpoint.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: jwohlwend/boltz, CASP16/MF-PCBA</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="16" data-funding="100.0" data-name="aureka biotechnologies" data-cluster="C2" data-cluster-name="biomolecular &amp; antibody">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#16</span>
+      <h3>Aureka Biotechnologies</h3>
+    </div>
+    <span class="funding-badge s2s-num">$100M Series B</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-major" data-filter-cluster="C2">C2 · Biomolecular &amp; Antibody</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Closed-loop AI foundation models + automated wet-lab evolution for antibody therapeutics. Core stack: OpenDDE-v2, AuraBind (AIntibody #1), AHEAD yeast loop.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs fACS + paired VH-VL NGS ingestion &amp; LoRA triggers before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: Add paired VH/VL NGS + FACS sorting ingestion and automated model retraining hooks into sdl_autonomous_lab.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: Nat. Biotech. AIntibody, Nat. Chem. Biol. AHEAD</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="17" data-funding="100.0" data-name="neural concept" data-cluster="C7" data-cluster-name="engineering &amp; physics sim">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#17</span>
+      <h3>Neural Concept</h3>
+    </div>
+    <span class="funding-badge s2s-num">$100M Series C</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-top" data-filter-cluster="C7">C7 · Engineering &amp; Physics Sim</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>3D Geometric Deep Learning, Engineering Intelligence, CAE/CFD/FEA acceleration &amp; generative CAD. Core stack: GeodesicMeshConv, DeepGeo, MeshSDF, DEBOSH.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs riemannian/3D mesh fast stand-in model runtime + OEM CAE connectors before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: Needs unstructured 3D valve block mesh primitives, differentiable shape tuning loops, and bidirectional Ansys/Siemens/OpenFOAM adapters.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: EPFL ICML/NeurIPS/AIAA papers</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="18" data-funding="80.0" data-name="proxima (ex-vantai)" data-cluster="C3" data-cluster-name="small molecules &amp; enzymes">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#18</span>
+      <h3>Proxima (ex-VantAI)</h3>
+    </div>
+    <span class="funding-badge s2s-num">$80M Seed</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-vertical" data-filter-cluster="C3">C3 · Small Molecules &amp; Enzymes</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Proximity-based drugs (molecular glues, PROTACs, induced protein-protein interactions). Core stack: NeoLink in-cell XL-MS + Neo-1 proximity/glue/PROTAC AI.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs xL-MS distance restraint origin tracking + hook-effect fitters before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: deliver plug-in xl-ms distance restraint origin tracking + hook-effect fitters as a neutral gate.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: Trade-secret XL-MS + J&amp;J/BMS/Sanofi deals</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="19" data-funding="75.0" data-name="bighat biosciences" data-cluster="C5" data-cluster-name="autonomous wet labs">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#19</span>
+      <h3>BigHat Biosciences</h3>
+    </div>
+    <span class="funding-badge s2s-num">$75M Series B</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-bottleneck" data-filter-cluster="C5">C5 · Autonomous Wet Labs</button>
+    <span class="meta-loc">San Mateo, CA</span>
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>AI/ML-guided cell-free antibody and multi-specific therapeutic engineering (Milliner™). Core stack: Milliner CFPS + liquid-handling + Octet BLI antibody lab.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs time-series Octet BLI kinetics + CFPS protocol ops before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: Native Octet BLI instrument adapters (sensor-tip dipping, baseline/association/dissociation/regeneration sequences) and thermal/DLS readers.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: ICLR/NeurIPS papers, BHB810/BHB299 patents</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="20" data-funding="70.0" data-name="edison scientific" data-cluster="C1" data-cluster-name="research agents">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#20</span>
+      <h3>Edison Scientific</h3>
+    </div>
+    <span class="funding-badge s2s-num">$70M Seed</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-major" data-filter-cluster="C1">C1 · Research Agents</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Autonomous scientific research agents for biology, chemistry, drug discovery, genomics, and materials. Core stack: Kosmos world-model scientist, PaperQA3, Aviary.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs shared hypothesis/dead-end graph + multi-format audit before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: deliver plug-in shared hypothesis/dead-end graph + multi-format audit as a neutral gate.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: arXiv:2511.02824, 2412.21154</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="21" data-funding="70.0" data-name="chemify" data-cluster="C5" data-cluster-name="autonomous wet labs">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#21</span>
+      <h3>Chemify</h3>
+    </div>
+    <span class="funding-badge s2s-num">$70M Series B ext</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-bottleneck" data-filter-cluster="C5">C5 · Autonomous Wet Labs</button>
+    <span class="meta-loc">Glasgow, Scotland, UK</span>
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Digital chemistry / &quot;Chemputation&quot; — compiling \chiDL code into robotic small-molecule synthesis. Core stack: Chemputation: χDL compiler (Chempiler) to ChemPU valve blocks.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs χDL transpiler + continuous reflux/purification/LC-MS ops before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: \chiDL import/export transpiler; continuous fluidic-valve block graph routing (valves, pumps, reactors, rotavaps, filtration, phase separation).</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: Science/Nature/2026 PNAS, valve block patents</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="22" data-funding="65.0" data-name="juliahub" data-cluster="C8" data-cluster-name="formal math &amp; weather">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#22</span>
+      <h3>JuliaHub</h3>
+    </div>
+    <span class="funding-badge s2s-num">$65M Series B</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-vertical" data-filter-cluster="C8">C8 · Formal Math &amp; Weather</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Agentic physical AI, SciML digital twins, symbolic-numeric simulation &amp; safety-critical codegen. Core stack: Dyad 3.0 digital twin agents, ModelingToolkit DAEs, DO-178C C.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs acausal symbolic DAE/UDE compiler + DO-178C C cert pack before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: SDL-OS operates on Python-level explicit ODEs/1D PDEs without acausal symbolic DAE compilation, differentiable stiff-solver Neural ODE/UDE training, or certified....</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: arXiv:2103.05244, SciML/UDE papers</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="23" data-funding="58.0" data-name="physical superintelligence" data-cluster="C8" data-cluster-name="formal math &amp; weather">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#23</span>
+      <h3>Physical Superintelligence</h3>
+    </div>
+    <span class="funding-badge s2s-num">$58M Seed</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-vertical" data-filter-cluster="C8">C8 · Formal Math &amp; Weather</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>AI physicists, autonomous physics research campaigns &amp; multiphysics infrastructure tuning. Core stack: Emmy virtual physicists, open GPD, Lean + multiphysics.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs live Lean 4 core engine + Noether/asymptotic conservation oracles before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: SDL-OS lacks coupled multiphysics data-center/orbital simulation packs, symbolic symmetry/limiting-case derivation verifiers, and live Lean 4 execution....</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: Open GPD, Lean Aaronson-Ambainis proof</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="24" data-funding="55.0" data-name="albert invent" data-cluster="C6" data-cluster-name="materials &amp; chemistry">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#24</span>
+      <h3>Albert Invent</h3>
+    </div>
+    <span class="funding-badge s2s-num">$55M Series B</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-vertical" data-filter-cluster="C6">C6 · Materials &amp; Chemistry</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Chemistry-native R&amp;D OS: formulation AI, unified ELN/LIMS, DoE, and SDS/regulatory compliance. Core stack: Albert OS ELN/LIMS/SDS, Valence (45x FormBench), Breakthrough.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs multi-component mixture/wt% BOM ontology + constrained DoE before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: First-class BOMs, wt%/mol% constraints, mixing steps, cure profiles, lot genealogy.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: FormBench arXiv</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="25" data-funding="55.0" data-name="fathom therapeutics" data-cluster="C3" data-cluster-name="small molecules &amp; enzymes">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#25</span>
+      <h3>Fathom Therapeutics</h3>
+    </div>
+    <span class="funding-badge s2s-num">$55M Series A</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-vertical" data-filter-cluster="C3">C3 · Small Molecules &amp; Enzymes</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Physics + AI small-molecule design (allosteric regulators, degraders, inhibitors). Core stack: Microcosmos QM+MD+AI (~10,000x MD speedup, cryptic pockets).</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs mD ensemble / FEP ΔΔG convergence &amp; SPR/HDX-MS adapters before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: deliver plug-in md ensemble / fep δδg convergence &amp; spr/hdx-ms adapters as a neutral gate.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: Trade secrets (ex-Atommap)</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="26" data-funding="52.0" data-name="medra" data-cluster="C5" data-cluster-name="autonomous wet labs">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#26</span>
+      <h3>Medra</h3>
+    </div>
+    <span class="funding-badge s2s-num">$52M Series A</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-bottleneck" data-filter-cluster="C5">C5 · Autonomous Wet Labs</button>
+    <span class="meta-loc">San Francisco, CA</span>
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>&quot;Physical AI&quot; &amp; &quot;Continuous Science&quot; — autonomous robotic wet labs operating standard benchtop equipment. Core stack: Physical AI VLA arms operating ~75% of standard benchtop tools.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs vLA robot-skill adapter + vision post-conditions + video PROV before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: Embodied VLA / robot-skill adapter mapping logical steps (mix, incubate, measure) to physical pick/place, decapping, and UI-button actuation on non-API tools.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: SAIL vision-touch ICRA/RSS papers</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="27" data-funding="50.0" data-name="orbital industries" data-cluster="C6" data-cluster-name="materials &amp; chemistry">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#27</span>
+      <h3>Orbital Industries</h3>
+    </div>
+    <span class="funding-badge s2s-num">$50M Series A/B</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-vertical" data-filter-cluster="C6">C6 · Materials &amp; Chemistry</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Universal ML atom-to-atom potentials (MLIPs) &amp; vertically integrated hardware: PFAS-free dielectric coolants, modular data centers (Orbital IT). Core stack: Open Orb-v2/v3 universal MLIPs to PFAS-free cooling hardware.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs managed ASE/GPU MLIP runner (Orb-v3) + thermal-rig live sensor data before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: Containerized ASE/LAMMPS service for Orb-v3/MACE relaxation and NPT/NVT MD.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: arXiv:2410.22570, 2504.06231</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="28" data-funding="50.0" data-name="inherent" data-cluster="C6" data-cluster-name="materials &amp; chemistry">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#28</span>
+      <h3>Inherent</h3>
+    </div>
+    <span class="funding-badge s2s-num">$50M Seed</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-vertical" data-filter-cluster="C6">C6 · Materials &amp; Chemistry</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Autonomous &quot;AI-native science&quot; research lab: self-improving RL agents for open-ended discovery in biology, chemistry, and ML. Core stack: Faraday 27B RL scientist on Replica (310 paper tasks).</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs ephemeral verifiable agent sandbox + negative-result RL ledger before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: Budget-capped container runner for autonomous agent code, simulation, and plotting.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: Replica arXiv Aug 2026</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="29" data-funding="40.0" data-name="adaptyv biosystems" data-cluster="C5" data-cluster-name="autonomous wet labs">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#29</span>
+      <h3>Adaptyv Biosystems</h3>
+    </div>
+    <span class="funding-badge s2s-num">$40M Series A</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-bottleneck" data-filter-cluster="C5">C5 · Autonomous Wet Labs</button>
+    <span class="meta-loc">Lausanne, Switzerland</span>
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Automated cloud protein testing foundry (cell-free expression + microfluidic SPR via API/MCP). Core stack: Nanoliter CFPS + microfluidic SPR foundry over REST &amp; MCP.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs microfluidic SPR sensorgrams + async MCP webhooks before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: Microfluidic valve/pressure-controller drivers and SPR chip/flow-cell assay primitives (immobilization, analyte injection, regeneration).</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: EGFR bioRxiv, RBX1 ICLR 2026</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="30" data-funding="38.0" data-name="capable" data-cluster="C3" data-cluster-name="small molecules &amp; enzymes">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#30</span>
+      <h3>Capable</h3>
+    </div>
+    <span class="funding-badge s2s-num">$38M Seed</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-vertical" data-filter-cluster="C3">C3 · Small Molecules &amp; Enzymes</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>AI-designed peptide &amp; nucleotide therapeutics via autonomous closed-loop lab. Core stack: 22.5k sq ft autonomous peptide lab (24h SPPS-to-in vivo).</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs non-canonical HELM peptide graphs + parallel SPPS/HPLC DAG before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: deliver plug-in non-canonical helm peptide graphs + parallel spps/hplc dag as a neutral gate.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: Trade secrets (CAPABLE-002 180g)</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="31" data-funding="37.0" data-name="windborne systems" data-cluster="C8" data-cluster-name="formal math &amp; weather">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#31</span>
+      <h3>WindBorne Systems</h3>
+    </div>
+    <span class="funding-badge s2s-num">$37M Series B</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-vertical" data-filter-cluster="C8">C8 · Formal Math &amp; Weather</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Autonomous weather balloons (on-site sensing) + AI data data blending &amp; global forecasting. Core stack: &gt;600 Atlas smart balloons + WeatherMesh-3/6 AI DA ensembles.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs lagrangian balloon fleet live sensor data + CRPS/spread-skill gates before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: SDL-OS lacks Lagrangian sensor-network ingestion, gridded 4D atmospheric data data blending, and ensemble meteorological skill benchmarks (RMSE/CRPS).</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: WM-3 arXiv 2025, US11845527B1</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="32" data-funding="34.0" data-name="orakl oncology" data-cluster="C4" data-cluster-name="virtual cells &amp; targets">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#32</span>
+      <h3>Orakl Oncology</h3>
+    </div>
+    <span class="funding-badge s2s-num">$34M Series A</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-bottleneck" data-filter-cluster="C4">C4 · Virtual Cells &amp; Targets</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Patient-derived tumor organoids (PDOs), multi-format virtual patient cohorts &amp; clinical trial response prediction. Core stack: 3D patient tumor organoids + SCOPE/O-Predict trial AI.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs gDPR PDO consent sample history + clinical mPFS/ORR calibration before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: sdl_clinical_trials / sdl_bench_to_bedside.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: SCOPE medRxiv Apr 2026 (mPFS R²=0.85)</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="33" data-funding="29.0" data-name="galux" data-cluster="C2" data-cluster-name="biomolecular &amp; antibody">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#33</span>
+      <h3>Galux</h3>
+    </div>
+    <span class="funding-badge s2s-num">$29M Series B</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-major" data-filter-cluster="C2">C2 · Biomolecular &amp; Antibody</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Physics-informed AI de novo therapeutic antibody design. Core stack: GaluxDesign ~1.1 Å cryo-EM zero-shot de novo antibodies.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs iMGT/IgG1 developability + partner-scoped IP enclaves before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: Add de novo CDR-H3 generative hooks, physics refinement coupling, and cryo-EM interface RMSD verification.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: GaluxDesign bioRxiv preprints</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="34" data-funding="28.0" data-name="asteromorph" data-cluster="C1" data-cluster-name="research agents">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#34</span>
+      <h3>Asteromorph</h3>
+    </div>
+    <span class="funding-badge s2s-num">$28M Seed</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-major" data-filter-cluster="C1">C1 · Research Agents</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Autonomous scientific hypothesis generation (&quot;scientific superintelligence&quot;), initially biology &amp; chemistry. Core stack: Spacer/Nuri deliberate-decontextualization hypothesis engine.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs cross-domain mechanism graph + automated literature clustering before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: deliver plug-in cross-domain mechanism graph + automated literature clustering as a neutral gate.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: arXiv:2508.17661 (0.737 AUROC)</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="35" data-funding="26.0" data-name="relation therapeutics" data-cluster="C4" data-cluster-name="virtual cells &amp; targets">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#35</span>
+      <h3>Relation Therapeutics</h3>
+    </div>
+    <span class="funding-badge s2s-num">$26M Equity</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-bottleneck" data-filter-cluster="C4">C4 · Virtual Cells &amp; Targets</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Lab-in-the-Loop single-cell multi-omics, patient tissue atlases &amp; cellular foundation models for target discovery. Core stack: Osteomics human bone atlas + MORGAN cellular FM.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs annData/.h5ad multi-omic graph ingestion + target causal gate before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: sdl_single_cell_perturb / workbenches/07-chemical test change-genomics.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: MORGaN bioRxiv, GSK 300M+/110M</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="36" data-funding="25.0" data-name="rivercell" data-cluster="C4" data-cluster-name="virtual cells &amp; targets">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#36</span>
+      <h3>Rivercell</h3>
+    </div>
+    <span class="funding-badge s2s-num">$25M Seed</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-bottleneck" data-filter-cluster="C4">C4 · Virtual Cells &amp; Targets</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>AI Virtual Cell (AIVC) dynamic world models trained on time-resolved hands-on test single-cell data. Core stack: Time-resolved Paris wet lab + AIVC virtual cell world model.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs time-series single-cell time path (step t0 to tk) contracts before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: sdl_single_cell_perturb / sdl_multifidelity.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: Stealth-graduated Oct 2026 (no papers yet)</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="37" data-funding="25.0" data-name="converge bio" data-cluster="C6" data-cluster-name="materials &amp; chemistry">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#37</span>
+      <h3>Converge Bio</h3>
+    </div>
+    <span class="funding-badge s2s-num">$25M Series A</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-vertical" data-filter-cluster="C6">C6 · Materials &amp; Chemistry</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Generative AI platforms for biopharma drug discovery: antibody design, target/biomarker ID, protein expression/CMC, plant genomics. Core stack: ConvergeAB, ConvergeCELL, &amp; antibody Patent Extractor.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs multi-format patent Markush/CDR &amp; assay-table extractor before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: AnnData/H5AD single-cell matrices, paired heavy/light FASTA/PDB, assay sample history.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: bioRxiv preprints, HF OAS-unpaired</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="38" data-funding="25.0" data-name="turbine" data-cluster="C4" data-cluster-name="virtual cells &amp; targets">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#38</span>
+      <h3>Turbine</h3>
+    </div>
+    <span class="funding-badge s2s-num">$25M Series B</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-bottleneck" data-filter-cluster="C4">C4 · Virtual Cells &amp; Targets</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Virtual cell assays (vLab®), simulated cell chemical test changes &amp; Lab-in-the-Loop target/ADC discovery. Core stack: vLab® virtual cell assays, SCAPE &amp; EFFECT benchmarks.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs sCAPE sampling-bias normalization + EFFECT holdout gates before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: sdl_single_cell_perturb / sdl_eval_adapters.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: SCAPE bioRxiv 2026, EFFECT</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="39" data-funding="18.5" data-name="quadrillion" data-cluster="C1" data-cluster-name="research agents">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#39</span>
+      <h3>Quadrillion</h3>
+    </div>
+    <span class="funding-badge s2s-num">$18.5M Seed</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-major" data-filter-cluster="C1">C1 · Research Agents</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>Autonomous computational research agents (&quot;autoresearch&quot;) for ML, quant finance, weather, and science. Core stack: Qualia live-coding sheet autoresearch, QualsBench, PostTrainBench.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs live stateful Jupyter core engine MCP + anti-leakage audits before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: deliver plug-in live stateful jupyter core engine mcp + anti-leakage audits as a neutral gate.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: QualsBench (160 tasks), PostTrainBench</span>
+  </div>
+</article>
+<article class="startup-card" data-rank="40" data-funding="18.0" data-name="biomatter" data-cluster="C3" data-cluster-name="small molecules &amp; enzymes">
+  <div class="card-top">
+    <div class="card-title-group">
+      <span class="rank-pill">#40</span>
+      <h3>Biomatter</h3>
+    </div>
+    <span class="funding-badge s2s-num">$18M Series A</span>
+  </div>
+  <div class="card-meta">
+    <button type="button" class="cluster-badge badge-vertical" data-filter-cluster="C3">C3 · Small Molecules &amp; Enzymes</button>
+    
+  </div>
+  <div class="card-body">
+    <div class="card-field">
+      <span class="field-label">Core Focus</span>
+      <p>De novo enzyme engineering for biopharma, mRNA/diagnostics, agriculture, and industrial biotech. Core stack: ProteinGAN &amp; Intelligent Architecture de novo enzymes.</p>
+    </div>
+    <div class="card-field field-wall">
+      <span class="field-label">Physical Checking Wall</span>
+      <p>Needs catalytic transition-state gates + Michaelis-Menten kcat/Km before buyers can ship unassisted.</p>
+    </div>
+    <div class="card-field field-gap">
+      <span class="field-label">Open Market Gap</span>
+      <p>Independent verifier opportunity: deliver plug-in catalytic transition-state gates + michaelis-menten kcat/km as a neutral gate.</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <span>Public record: Nat. Mach. Intell. 2021, Thermo Fisher</span>
+  </div>
+</article>
+  </main>
+
+  <div id="empty-state" class="empty-state" hidden>
+    No startups match that search and cluster filter. Click <strong>Reset Filters</strong> to view all 40 dossiers.
+  </div>
+
+  <nav aria-label="Signal-Desk Constellation" style="margin-top:36px;padding:18px 20px;background:#ece4d5;border:1px solid #dccfba;border-radius:10px;font-family:'Inter Tight',system-ui,sans-serif;font-size:13px;line-height:1.6;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#54493f;margin-bottom:10px;">SIGNAL-DESK CONSTELLATION · ALL TEN LIVE SITES</div><div style="display:flex;flex-wrap:wrap;gap:8px;"><a href="https://mehtama1234.github.io/frontier-signal-atlas/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Research Atlas Hub</a><a href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI for Systems</a><a href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI, Cognition &amp; Society</a><a href="https://mehtama1234.github.io/rl-first-principles/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Reinforcement Learning</a><a href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Language Models &amp; Reasoning</a><a href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Efficient AI &amp; Chips</a><a href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Agent Harnesses &amp; Safety</a><a href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI for Biology &amp; Drugs</a><a href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">World Models &amp; Video</a><span style="font-weight:600;color:#9b4019;padding:3px 9px;border-radius:999px;background:#f5e6d3;border:1px solid #dccfba;">40 Science AI Startups</span></div></nav>
+  <footer>Source tracking note: review_status = draft_awaiting_meaning_review · claims_allowed = false · All funding figures and technical notes are extracted directly from local MASTER_MATRIX.md and startups/*/ANALYSIS.md files.</footer>
+</div>
+
+<script>
+(function() {
+  const grid = document.getElementById('cards-grid');
+  const cards = Array.from(grid.querySelectorAll('.startup-card'));
+  const searchInput = document.getElementById('dir-search');
+  const pills = Array.from(document.querySelectorAll('#cluster-pills .filter-pill'));
+  const sortBtns = Array.from(document.querySelectorAll('.sort-btn'));
+  const svgRows = Array.from(document.querySelectorAll('#cluster-bar-svg .svg-bar-row'));
+  const statusEl = document.getElementById('dir-status');
+  const resetBtn = document.getElementById('dir-reset');
+  const emptyEl = document.getElementById('empty-state');
+
+  let activeCluster = 'ALL';
+  let activeSort = 'funding';
+  let query = '';
+
+  function formatTotal(millions) {
+    if (millions >= 1000) return '$' + (millions / 1000).toFixed(2) + 'B';
+    if (millions >= 100) return '$' + Math.round(millions) + 'M';
+    return '$' + (Math.round(millions * 10) / 10) + 'M';
+  }
+
+  function applyState() {
+    const q = query.trim().toLowerCase();
+
+    // Sort cards
+    const sorted = cards.slice().sort((a, b) => {
+      if (activeSort === 'funding') {
+        return parseFloat(b.dataset.funding) - parseFloat(a.dataset.funding) ||
+               parseInt(a.dataset.rank, 10) - parseInt(b.dataset.rank, 10);
+      }
+      if (activeSort === 'alpha') {
+        return a.dataset.name.localeCompare(b.dataset.name);
+      }
+      // cluster sort: cluster ID then highest funding
+      return a.dataset.cluster.localeCompare(b.dataset.cluster) ||
+             parseFloat(b.dataset.funding) - parseFloat(a.dataset.funding);
+    });
+
+    const frag = document.createDocumentFragment();
+    let visibleCount = 0;
+    let visibleMillions = 0;
+
+    sorted.forEach(card => {
+      const matchCluster = activeCluster === 'ALL' || card.dataset.cluster === activeCluster;
+      const matchQuery = !q || card.textContent.toLowerCase().includes(q);
+      const show = matchCluster && matchQuery;
+      card.hidden = !show;
+      if (show) {
+        visibleCount++;
+        visibleMillions += parseFloat(card.dataset.funding);
+      }
+      frag.appendChild(card);
+    });
+    grid.appendChild(frag);
+
+    // Sync pills
+    pills.forEach(p => {
+      p.classList.toggle('is-active', p.dataset.cluster === activeCluster);
+    });
+
+    // Sync SVG bars
+    svgRows.forEach(row => {
+      const cid = row.dataset.cluster;
+      row.classList.toggle('is-selected', activeCluster !== 'ALL' && cid === activeCluster);
+      row.classList.toggle('is-dimmed', activeCluster !== 'ALL' && cid !== activeCluster);
+    });
+
+    // Sync sort buttons
+    sortBtns.forEach(b => {
+      b.classList.toggle('is-active', b.dataset.sort === activeSort);
+    });
+
+    const isFiltered = activeCluster !== 'ALL' || q.length > 0;
+    resetBtn.hidden = !isFiltered;
+    emptyEl.hidden = visibleCount > 0;
+    statusEl.textContent =
+      'Showing ' + visibleCount + ' of 40 startups · ' + formatTotal(visibleMillions) + ' combined latest rounds';
+  }
+
+  function toggleCluster(cid) {
+    activeCluster = (activeCluster === cid && cid !== 'ALL') ? 'ALL' : cid;
+    applyState();
+  }
+
+  pills.forEach(p => {
+    p.addEventListener('click', () => {
+      activeCluster = p.dataset.cluster;
+      applyState();
+    });
+  });
+
+  svgRows.forEach(row => {
+    row.addEventListener('click', () => toggleCluster(row.dataset.cluster));
+    row.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleCluster(row.dataset.cluster);
+      }
+    });
+  });
+
+  cards.forEach(card => {
+    const badge = card.querySelector('.cluster-badge');
+    if (badge) {
+      badge.addEventListener('click', () => toggleCluster(badge.dataset.filterCluster));
+    }
+  });
+
+  sortBtns.forEach(b => {
+    b.addEventListener('click', () => {
+      activeSort = b.dataset.sort;
+      applyState();
+    });
+  });
+
+  searchInput.addEventListener('input', () => {
+    query = searchInput.value;
+    applyState();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    activeCluster = 'ALL';
+    query = '';
+    searchInput.value = '';
+    applyState();
+  });
+
+  applyState();
+})();
+</script>
+</body>
+</html>
